@@ -4,9 +4,15 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
+    "dev": "node server.cjs",
+    "build": "node --check server.cjs && node --check core.js && node --check icons.js && node --check qr.js && for f in firebase-client.js store.js modules.js landing.js app.js; do node --input-type=module --check < \"$f\" || exit 1; done",
     "start": "node server.cjs"
   },
   "engines": {
     "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.17.0"
   }
 }

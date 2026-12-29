@@ -1,0 +1,400 @@
+{
+  "entities": {
+    "ClubProfile": {
+      "title": "ClubProfile",
+      "description": "Private club configuration, branding, and sequential counters owned by an authenticated club owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clubName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "managerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "currency": { "type": "string", "enum": ["د.أ", "ر.س", "د.إ", "ج.م", "د.ك", "ر.ع", "$", "€"] },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 200 },
+        "hours": { "type": "string", "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 220 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "instagram": { "type": "string", "maxLength": 120 },
+        "facebook": { "type": "string", "maxLength": 120 },
+        "publicSiteEnabled": { "type": "boolean" },
+        "nextMemberNumber": { "type": "number" },
+        "nextInvoiceNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "clubName", "managerName", "currency", "publicSiteEnabled", "nextMemberNumber", "nextInvoiceNumber", "createdAt", "updatedAt"]
+    },
+    "PublicClub": {
+      "title": "PublicClub",
+      "description": "Explicitly public showcase card for a club website without sensitive owner/member PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clubName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "tagline": { "type": "string", "maxLength": 220 },
+        "hours": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "instagram": { "type": "string", "maxLength": 120 },
+        "facebook": { "type": "string", "maxLength": 120 },
+        "publicSiteEnabled": { "type": "boolean" },
+        "plansSummary": { "type": "array" },
+        "classesSummary": { "type": "array" },
+        "trainersSummary": { "type": "array" },
+        "productsSummary": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "clubName", "currency", "publicSiteEnabled", "updatedAt"]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Gym membership subscription package.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 40 },
+        "days": { "type": "number" },
+        "price": { "type": "number" },
+        "maxFreezeDays": { "type": "number" },
+        "visitsLimit": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "colorIndex": { "type": "number" },
+        "disabled": { "type": "boolean" },
+        "showPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "days", "price", "disabled", "showPublic", "createdAt", "updatedAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Gym member profile and current subscription state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "memberNo": { "type": "number" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["male", "female", ""] },
+        "birthDate": { "type": "string", "maxLength": 10 },
+        "emergencyContact": { "type": "string", "maxLength": 80 },
+        "goal": { "type": "string", "maxLength": 60 },
+        "planId": { "type": "string", "maxLength": 128 },
+        "planName": { "type": "string", "maxLength": 60 },
+        "joined": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "resume": { "type": "string", "maxLength": 10 },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "lockerNo": { "type": "string", "maxLength": 20 },
+        "note": { "type": "string", "maxLength": 500 },
+        "balanceDue": { "type": "number" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberNo", "name", "phone", "planName", "joined", "end", "balanceDue", "archived", "createdAt", "updatedAt"]
+    },
+    "Visit": {
+      "title": "Visit",
+      "description": "Member check-in record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "memberNo": { "type": "number" },
+        "memberName": { "type": "string", "maxLength": 80 },
+        "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberId", "memberNo", "memberName", "day", "time", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial income transaction in club ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "invoiceNo": { "type": "number" },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 240 },
+        "planName": { "type": "string", "maxLength": 80 },
+        "startDay": { "type": "string", "maxLength": 10 },
+        "endDay": { "type": "string", "maxLength": 10 },
+        "price": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "paid": { "type": "number" },
+        "method": { "type": "string", "enum": ["نقدي", "بطاقة", "تحويل"] },
+        "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNo", "type", "category", "price", "paid", "method", "day", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense entry for profit & loss tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["نقدي", "بطاقة", "تحويل"] },
+        "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "vendor": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "amount", "method", "day", "createdAt", "updatedAt"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Trainer or club employee record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 40 },
+        "specialty": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "salary": { "type": "number" },
+        "commission": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "showPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "role", "active", "showPublic", "createdAt", "updatedAt"]
+    },
+    "GymClass": {
+      "title": "GymClass",
+      "description": "Group fitness class schedule and enrolled members.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 40 },
+        "dayOfWeek": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "durationMin": { "type": "number" },
+        "room": { "type": "string", "maxLength": 50 },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "trainerName": { "type": "string", "maxLength": 80 },
+        "capacity": { "type": "number" },
+        "enrolledIds": { "type": "array" },
+        "price": { "type": "number" },
+        "showPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "dayOfWeek", "startTime", "durationMin", "capacity", "enrolledIds", "showPublic", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Store/POS inventory item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 40 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "costPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "costPrice", "salePrice", "stock", "minStock", "active", "createdAt", "updatedAt"]
+    },
+    "Locker": {
+      "title": "Locker",
+      "description": "Club locker unit and assignment status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "number": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "zone": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["available", "occupied", "maintenance"] },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 80 },
+        "monthlyFee": { "type": "number" },
+        "endDay": { "type": "string", "maxLength": 10 },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "number", "zone", "status", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Prospective member / CRM pipeline lead.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "source": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["new", "contacted", "trial", "converted", "lost"] },
+        "interest": { "type": "string", "maxLength": 80 },
+        "followUpDay": { "type": "string", "maxLength": 10 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "Program": {
+      "title": "Program",
+      "description": "Reusable workout or nutrition program assigned to members.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "kind": { "type": "string", "enum": ["workout", "nutrition"] },
+        "level": { "type": "string", "maxLength": 40 },
+        "goal": { "type": "string", "maxLength": 60 },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fats": { "type": "number" },
+        "content": { "type": "string", "maxLength": 4000 },
+        "assignedMemberIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "kind", "content", "assignedMemberIds", "createdAt", "updatedAt"]
+    },
+    "Measurement": {
+      "title": "Measurement",
+      "description": "Member body composition / InBody reading.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 80 },
+        "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "weight": { "type": "number" },
+        "height": { "type": "number" },
+        "bodyFat": { "type": "number" },
+        "muscleMass": { "type": "number" },
+        "waist": { "type": "number" },
+        "chest": { "type": "number" },
+        "arms": { "type": "number" },
+        "bmi": { "type": "number" },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberId", "memberName", "day", "weight", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon code for memberships or POS.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[A-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "expiryDay": { "type": "string", "maxLength": 10 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "kind", "value", "maxUses", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Internal or public club announcement or offer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "body": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["offer", "notice", "event"] },
+        "pinned": { "type": "boolean" },
+        "showPublic": { "type": "boolean" },
+        "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "type", "pinned", "showPublic", "day", "createdAt", "updatedAt"]
+    },
+    "PublicRegistration": {
+      "title": "PublicRegistration",
+      "description": "Membership or trial registration request submitted by a website visitor for a specific public club. Readable only by the club owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "planName": { "type": "string", "maxLength": 80 },
+        "goal": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 400 },
+        "source": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["new", "contacted", "approved", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformUser": {
+      "title": "PlatformUser",
+      "description": "Google-authenticated platform account registry. Users manage only non-privilege profile fields for themselves; only verified platform admin can list or moderate all registered accounts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "clubName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin", "owner"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "memberCount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "status", "memberCount", "lastSeenAt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/platformUsers/{userId}": { "schema": { "$ref": "#/entities/PlatformUser" }, "description": "Registry of Google-signed-in users managed by the platform administrator." },
+    "/clubs/{clubId}": { "schema": { "$ref": "#/entities/ClubProfile" }, "description": "Private club profile and counters owned by clubId UID." },
+    "/publicClubs/{clubId}": { "schema": { "$ref": "#/entities/PublicClub" }, "description": "Public website card for a club without PII." },
+    "/publicClubs/{clubId}/registrations/{regId}": { "schema": { "$ref": "#/entities/PublicRegistration" }, "description": "Visitor registration requests for a public club; create-only for visitors, full access for club owner." },
+    "/clubs/{clubId}/plans/{planId}": { "schema": { "$ref": "#/entities/Plan" }, "description": "Club subscription packages." },
+    "/clubs/{clubId}/members/{memberId}": { "schema": { "$ref": "#/entities/Member" }, "description": "Club members." },
+    "/clubs/{clubId}/visits/{visitId}": { "schema": { "$ref": "#/entities/Visit" }, "description": "Member check-in records." },
+    "/clubs/{clubId}/ledger/{txId}": { "schema": { "$ref": "#/entities/Transaction" }, "description": "Income transactions ledger." },
+    "/clubs/{clubId}/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" }, "description": "Operating expenses." },
+    "/clubs/{clubId}/staff/{staffId}": { "schema": { "$ref": "#/entities/Staff" }, "description": "Trainers and employees." },
+    "/clubs/{clubId}/classes/{classId}": { "schema": { "$ref": "#/entities/GymClass" }, "description": "Group fitness classes." },
+    "/clubs/{clubId}/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "POS store inventory products." },
+    "/clubs/{clubId}/lockers/{lockerId}": { "schema": { "$ref": "#/entities/Locker" }, "description": "Gym lockers." },
+    "/clubs/{clubId}/leads/{leadId}": { "schema": { "$ref": "#/entities/Lead" }, "description": "CRM leads." },
+    "/clubs/{clubId}/programs/{programId}": { "schema": { "$ref": "#/entities/Program" }, "description": "Workout and nutrition plans." },
+    "/clubs/{clubId}/measurements/{measurementId}": { "schema": { "$ref": "#/entities/Measurement" }, "description": "Member InBody measurements." },
+    "/clubs/{clubId}/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Discount coupons." },
+    "/clubs/{clubId}/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Club announcements." }
+  }
+}
